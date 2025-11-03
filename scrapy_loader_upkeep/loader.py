@@ -5,29 +5,14 @@ from scrapy.utils.python import flatten
 
 
 class ItemLoader(ItemLoaderOG):
-    def __init__(
-        self,
-        item=None,
-        selector=None,
-        response=None,
-        parent=None,
-        stats=None,
-        **context,
-    ):
+    def __init__(self, item=None, selector=None, response=None, parent=None,
+        stats=None, **context):
         """Adds an additional `stats` dependency to keep track of the fallback
         parser usage.
         """
-
-        super(ItemLoader, self).__init__(
-            item=item, selector=selector, response=response, parent=parent, **context
-        )
-
-        # This is the new injected dependency that we'll be using as the main
-        # functionality of this tool.
+        super().__init__(item=item, selector=selector, response=response, 
+                         parent=parent, **context)
         self.stats = stats
-
-        # This keeps track of the position of the 'field' name that is being
-        # loaded for a more accurate logging in the stats.
         self.field_tracker = defaultdict(int)
 
     # The methods below have been overridden from their parent to pass the
