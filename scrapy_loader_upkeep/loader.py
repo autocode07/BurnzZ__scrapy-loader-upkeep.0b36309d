@@ -119,9 +119,6 @@ class ItemLoader(ItemLoaderOG):
         if name:
             parser_label += f'/{name}'
 
-        if parsed_data in (None, []):
-            parser_label += "/missing"
-
         self.stats.inc_value(parser_label)
 
     @property
