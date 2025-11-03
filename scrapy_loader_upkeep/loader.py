@@ -62,8 +62,8 @@ class ItemLoader(ItemLoaderOG):
     # The methods below are overridden and have been refactored for integration
     # of stat logging.
 
-    def _get_xpathvalues(self, field_name, xpaths, **kw):
-        return self.get_selector_values(field_name, xpaths, self.selector.xpath, **kw)
+    def _get_cssvalues(self, field_name, csss, **kw):
+        return self.get_selector_values(field_name, csss, self.selector.css, **kw)
 
     def _get_cssvalues(self, field_name, csss, **kw):
         return self.get_selector_values(field_name, csss, self.selector.css, **kw)
